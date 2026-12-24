@@ -42,8 +42,8 @@ function dibujarRayas() {
     boton.type = "button";
     boton.setAttribute("aria-label", describir(partido));
     boton.innerHTML = `
-      <span class="raya__favor">${partido.favor}</span>
-      <span class="raya__contra">${partido.contra || ""}</span>`;
+      <span class="raya__favor" aria-hidden="true">${partido.favor}</span>
+      <span class="raya__contra" aria-hidden="true">${partido.contra || ""}</span>`;
     boton.addEventListener("click", () => mostrar(i));
     boton.addEventListener("focus", () => mostrar(i));
     raya.append(boton);
