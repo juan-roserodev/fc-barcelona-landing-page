@@ -1,449 +1,150 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FC Barcelona | Landing page</title>
-    <link rel="shortcut icon" href="./IMAGENES/favicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="./CSS/normalize.css">
-    <link rel="stylesheet" href="./CSS/estilos.css">
-
-    <meta name="theme-color" content="#001A49"> 
-
-    <meta name="title" content="FC Barcelona | Landing page">
-    <meta name="description" content="Landing page del FC Barcelona: historia del club, equipaciones, fichajes y preguntas frecuentes.">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/">
-    <meta property="og:title" content="FC Barcelona | Landing page">
-    <meta property="og:description" content="Landing page del FC Barcelona: historia del club, equipaciones, fichajes y preguntas frecuentes.">
-    <meta property="og:image" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/IMAGENES/Campnou.jpg">
-
-    
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/">
-    <meta property="twitter:title" content="FC Barcelona | Landing page">
-    <meta property="twitter:description" content="Landing page del FC Barcelona: historia del club, equipaciones, fichajes y preguntas frecuentes.">
-    <meta property="twitter:image" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/IMAGENES/Campnou.jpg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La temporada del Barça 2026-27, raya por raya</title>
+  <meta name="description" content="La temporada 2026-27 del FC Barcelona dibujada en rayas azulgranas: cada raya es un partido. Con plantilla, tabla, próximos partidos y un once para armar.">
+  <meta name="theme-color" content="#0b1440">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="La temporada del Barça 2026-27, raya por raya">
+  <meta property="og:description" content="Cada raya es un partido: cuanto más alta, más goles. Proyecto de práctica hecho por un culé desde Cali.">
+  <meta property="og:url" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/">
+  <meta property="og:image" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/docs/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preload" href="FUENTES/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="CSS/estilos.css">
+  <script src="JS/datos.js" defer></script>
+  <script src="JS/temporada.js" defer></script>
+  <script src="JS/plantilla.js" defer></script>
+  <script src="JS/once.js" defer></script>
+  <script src="JS/tablas.js" defer></script>
+  <script src="JS/estadio.js" defer></script>
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <header class="hero">
-    <nav class="nav container">
-      <div class="nav__logo">
-        <h2 class="nav__titulo">MÉS QUE UN CLUB</h2>
-      </div>
-
-      <ul class="nav__link nav__link--menu">
-        <li class="items">
-          <a href="#" class="nav__links">Partidos</a>
-        </li>
-        <li class="items">
-          <a href="#" class="nav__links">Equipaciones</a>
-        </li>
-        <li class="items">
-          <a href="#" class="nav__links">Jugadores</a>
-        </li>
-        <li class="items">
-          <a href="#" class="nav__links">Noticias</a>
-        </li>
-
-        <img src="./IMAGENES/cerrar.svg" class="nav_close">
-      </ul>
-
-      <div class="nav_menu">
-        <img src="./IMAGENES/balon.svg" alt="Balon de futbol" class="v">
-      </div>
+  <header class="barra">
+    <a class="barra__nombre" href="#inicio">Barça 26-27</a>
+    <nav class="barra__enlaces" aria-label="Secciones">
+      <a href="#plantilla">Plantilla</a>
+      <a href="#once">Once</a>
+      <a href="#tabla">Tabla</a>
+      <a href="#estadio">Estadio</a>
     </nav>
-
-    <section class="hero_container container">
-      <h1 class="hero__titulo">¡Himne del F.C Barcelona!</h1>
-      <p class="hero_parrafo">Tot el camp És un clam
-        Som la gent blaugrana
-        Tant se val d’on venim
-        Si del sud o del nord
-        Ara estem d’acord
-        Estem d’acord
-        Una bandera ens agermana <br> <br>
-        
-        Blaugrana al vent
-        Un crit valent
-        Tenim un nom el sap tothom
-        BARÇA BARÇA BAAAAARÇA! <br> <br>
-        
-        Jugadors
-        Seguidors
-        Tots units fem força
-        Són molts anys plens d’afanys
-        Són molts gols que hem cridat
-        I s’ha demostrat s’ha demostrat
-        Que mai ningú no ens podrà tòrcer <br> <br>
-        
-        Blaugrana al vent
-        Un crit valent
-        Tenim un nom el sap tothom
-        BARÇA BARÇA BAAAAARÇA!</p>
-        <a href="#" class="cta">"¡Visca el Barça i visca Catalunya!"</a>
-    </section>
   </header>
 
-  <main>
+  <main id="contenido">
+    <!-- 1. La temporada: cada raya es un partido -->
+    <section class="temporada" id="inicio" aria-labelledby="titulo-temporada">
+      <div class="temporada__texto">
+        <h1 id="titulo-temporada">La temporada del Barça, raya por raya</h1>
+        <p>Cada raya es un partido y su altura son los goles que metió. Pasa el dedo o el mouse por encima.</p>
+        <ul class="claves">
+          <li class="claves__casa">Azul, en casa</li>
+          <li class="claves__visita">Grana, de visita</li>
+          <li class="claves__contra">Amarillo, goles recibidos</li>
+        </ul>
+      </div>
 
-    <section class="container about">
-      <h2 class="Subtitulo">HISTORIA DEL CLUB</h2> <br>
-      <p class="about_titulo">Oh, le, le! Oh, la, la! Ser del Barça es, El millor que hi ha... <br> Oh, le, le! Oh, la, la! Ser del Barça es, El millor que hi ha... </p> <br> <br>
+      <div class="marcador" id="marcador">
+        <p class="marcador__torneo" id="marcador-torneo"></p>
+        <p class="marcador__goles">
+          <span class="marcador__numero" id="marcador-favor"></span>
+          <span class="marcador__numero marcador__numero--contra" id="marcador-contra"></span>
+        </p>
+        <p class="marcador__rival" id="marcador-rival"></p>
+        <p class="marcador__detalle" id="marcador-detalle"></p>
+        <div class="marcador__botones">
+          <button type="button" id="anterior">Anterior</button>
+          <button type="button" id="siguiente">Siguiente</button>
+        </div>
+        <p class="oculto" id="aviso" aria-live="polite"></p>
+      </div>
 
-      <div class="about_main">
-        <article class="about_icons">
-          <img src="./IMAGENES/barkita.PNG" class="about_icon">
-          <h3 class="about_titulo">El escudo inmortal</h3> 
-          <p class="about_parrafo">Era el escudo de la ciudad de Barcelona, embaldosado con cuatro cuartos. Arriba lucía una corona y un murciélago, y estaba rodeado por dos ramas, una de laurel y otra de palmera. Era una forma de expresar, desde buen principio, la vinculación del club con la ciudad que le vio nacer. <br> <br>
+      <ol class="rayas" id="rayas" aria-label="Partidos de la temporada en orden de fecha"></ol>
+    </section>
 
-          Este escudo estuvo vigente hasta el año 1910. Después de que Gamper salvara el club de la profunda crisis de 1908, los intentos de proporcionarle a la entidad un escudo propio y diferenciado dieron sus frutos. En 1910, el Barça convocó un concurso abierto a todos los socios que tuvieran propuestas. Ganó el dibujo de Santiago Femenia, que había jugado a fútbol en Internacional y Barça, y era socio del club. Así nació el escudo que el club ha lucido desde entonces, con pocas variaciones. <br> <br>
+    <!-- 2. El resumen se escribe solo con los datos -->
+    <section class="resumen" aria-labelledby="titulo-resumen">
+      <h2 class="oculto" id="titulo-resumen">Resumen de la temporada</h2>
+      <p id="resumen"></p>
+    </section>
 
-          La forma actual del escudo corresponde a la adaptación que hizo, en el año 2002, el diseñador Claret Serrahima, que se decantó por unas líneas más estilizadas, suprimió los puntos que separaban las iniciales del club, abrevió el nombre y redujo el número de puntas. Cabe decir que este escudo presenta unas líneas más sencillas, que facilitan su reproducción en todos los formatos de la identidad corporativa de la entidad.</p> 
-        </article>
+    <!-- 3. Plantilla -->
+    <section class="plantilla" id="plantilla" aria-labelledby="titulo-plantilla">
+      <div class="plantilla__intro">
+        <h2 id="titulo-plantilla">Quién lleva cada número</h2>
+        <p>En amarillo, los fichajes del verano y los dos canteranos que estrenan dorsal.</p>
+      </div>
+      <ol class="camisetas" id="camisetas"></ol>
+    </section>
 
-        <article class="about_icons">
-          <img src="./IMAGENES/messi.PNG" class="about_icon">
-          <h3 class="about_titulo">Simplemente Leo messi</h3> 
-          <p class="about_parrafo">Messi (Rosario, Argentina, 24 de junio de 1987) es el mejor jugador de fútbol de todos los tiempos y el hombre récord del FC Barcelona. Educado en La Masía, su figura estará siempre ligada a la historia del Barça como el mejor jugador que nunca ha vestido la camiseta azulgrana. <br> <br>
-            
-          A título individual, Messi no ha parado de romper récords con el Barça desde muy joven. Es el jugador que más partidos ha jugado (778), el que más goles ha convertido (672), el que más asistencias ha hecho (305) y el que más títulos ha conquistado (35). <br> <br>
-          
-          Fue en el verano de 2021 cuando finaliza la historia de amor entre el FC Barcelona y Leo Messi. El '10' del Barça cierra su trayectoria en el Club convertido en el hombre récord de la historia del FC Barcelona y en mito eterno del barcelonismo. <br> <br>
-        
-          Trayectoria en el club (Gràcies-Lionel) <br> <br>
-          Temporadas en el Club: 2003-2021 <br>
-          Partidos jugados: 778 <br>
-          Goles marcados: 672 <br>
-          3 Mundiales de Clubes de la FIFA <br>
-          4 UEFA Champions League <br>
-          3 Supercopas de Europa <br>
-          10 Ligas <br>
-          7 Copas del Rey <br>
-          8 Supercopas de España </p> 
-        </article>
+    <!-- 4. Arma tu once -->
+    <section class="once" id="once" aria-labelledby="titulo-once">
+      <div class="once__panel">
+        <h2 id="titulo-once">Arma tu once</h2>
+        <p>Toca un jugador en la cancha para cambiarlo. Tu equipo se guarda en este navegador.</p>
+        <fieldset class="formaciones" id="formaciones">
+          <legend>Formación</legend>
+        </fieldset>
+        <div class="once__botones">
+          <button type="button" class="boton" id="compartir">Copiar enlace de mi once</button>
+          <button type="button" class="boton boton--linea" id="reiniciar">Empezar de nuevo</button>
+        </div>
+        <p class="once__aviso" id="once-aviso" role="status"></p>
+      </div>
+      <div class="cancha" id="cancha" role="group" aria-label="Cancha con tus once jugadores"></div>
+    </section>
 
-        <article class="about_icons">
-          <img src="./IMAGENES/historia.PNG" class="about_icon"> <br>
-          <h3 class="about_titulo">La historia del BARÇA</h3> <br>
-          <p class="about_parrafo">El 29 de noviembre de 1899 se produjo una reunión en el ‘Gimnàs Solé’ de Barcelona donde once personas se unieron a la llamada de Joan Gamper y fundaron el FC Barcelona. Este domingo el Barça y todos sus millones de socios y aficionados de todo el mundo están de enhorabuena y de celebración ya que se cumplen 121 años de su fundación. <br> <br>
-
-          Otto Kunzle, Walter Wild, John y William Parsons, Otto Maier, Lluís d’Ossó, Bartomeu Terrades, Enric Ducay, Pere Cabot, Carles Pujol y Josep Llobet acompañaron a Gamper para poner lo que sería el punto de partida a una historia centenaria plagada de éxitos en todas las disciplinas, siendo en diferentes etapas el mejor equipo del mundo en varias de ellas y siempre respetando el que con los años se ha convertido en un lema que pone de manifiesto la singularidad del Barça, el ‘més que un club’. <br> <br>
-            
-          A lo largo de estos 121 años el club ha visto pasar a grandes cracks mundiales que han vestido la camiseta azulgrana. De los considerados mejores futbolistas de la historia, muchos de ellos han pasado por el Barça. Kubala, Di Stefano, Cruyff, Maradona o Messi, entre muchos otros cracks que han dejado su huella en la dilatada historia azulgrana.</p> 
-        </article>
+    <!-- 5. Tablas y calendario -->
+    <section class="competencia" id="tabla" aria-labelledby="titulo-tabla">
+      <h2 id="titulo-tabla">La tabla y lo que viene</h2>
+      <div class="competencia__bloques">
+        <table class="posiciones">
+          <caption>LaLiga</caption>
+          <thead><tr><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">Pts</th></tr></thead>
+          <tbody id="tabla-laliga"></tbody>
+        </table>
+        <table class="posiciones">
+          <caption>Champions, fase de liga</caption>
+          <thead><tr><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">Pts</th></tr></thead>
+          <tbody id="tabla-champions"></tbody>
+        </table>
+        <div class="proximos">
+          <h3>Lo que viene</h3>
+          <ol id="proximos"></ol>
+          <p class="nota">Hora de Colombia.</p>
+        </div>
       </div>
     </section>
 
-      <section class="knowledge">
-        <div class="knowledge_container container">
-            <div class="knowledge_texto">
-              <h2 class="subtitulo">LAS NUEVAS EQUIPACIONES DEL F.C BARCELONA PARA LA TEMPORADA (22-23)</h2> <br>
-              <p class="parrafo">La principal novedad es que además del clásico blaugrana con líneas verticales, el Barça y Nike han incluido el azul marino en buena parte de su nuevo uniforme incluyendo los pantalones y las medias. Según el club, la equipación se ha inspirado en los Juegos Olímpicos que Barcelona acogió hace 30 años en 1992. <br> <br>
-              
-                "Al igual que la primera, se inspira en los Juegos Olímpicos. Esta vez, lo hace centrándose en algunos de sus elementos más representativos como son los aros olímpicos y la medalla de oro, el tesoro más preciado de los Juegos y el gran objetivo por el cual suspiran los deportistas de todo el mundo. <br> <br>
-                
-                El FC Barcelona pone a la venta la tercera equipación que lucirán los jugadores y las jugadoras de los primeros equipos masculino y femenino de fútbol esta temporada 22/23, una equipación que destaca por su diseño diferente, inspirado en la Creu de Sant Jordi cuando se cumplen 30 años de la concesión de este galardón al Club azulgrana y que quiere poner en valor la apuesta por el compromiso social, la diversidad y la inclusión que forma parte de los pilares que sustentan el lema ‘más que un club’. </p> <br><br>
+    <!-- 6. Estadio -->
+    <section class="estadio" id="estadio" aria-labelledby="titulo-estadio">
+      <div class="estadio__texto">
+        <h2 id="titulo-estadio">Un Camp Nou a medio abrir</h2>
+        <p id="texto-estadio"></p>
+        <p class="nota">Cada punto son 500 sillas. Los vacíos son lo que falta por abrir, sobre todo la tercera gradería.</p>
+      </div>
+      <div id="dibujo-estadio"></div>
+    </section>
 
-              <a href="#" class="ctas">Equipaciones del F.C Barcelona (Temporada 22-23)</a>
-            </div>
-
-            <figure class="knowledge_picture">
-              <img src="./IMAGENES/Equipaciones.PNG" class="knowledge_img">
-            </figure>
-          </div>
-      </section>
-
-      <section class="price container">
-          <h2 class="subtitulo">OBTEN BARÇA TV+ SOLO PARA CULERS</h2>
-
-          <div class="price_table">
-           <div class="price_elementos">
-            <p class="price_name">BARÇATV+ PRUEBA</p>
-            <h3 class="price_price">Free</h3>
-
-            <div class="price_items">
-              <p class="price_feactures">Miembro</p>
-              <p class="price_feactures">Acceso ilimitado a Barça TV+</p>
-              <p class="price_feactures">Icono-Barça</p>
-            </div>
-            <a href="#" class="price_cta">Suscríbete</a>
-           </div>
-
-
-           <div class="price_elementos price_elementos--best">
-            <p class="price_name">BARÇATV+ PREMIUM</p>
-            <h3 class="price_price">29,99€/año</h3>
-
-            <div class="price_items">
-              <p class="price_feactures">Acceso ilimitado a Barça TV+</p>
-              <p class="price_feactures">Tarjeta Física Culers Premium Membership</p>
-              <p class="price_feactures">Hasta el 50% de descuento en entradas</p>
-              <p class="price_feactures">Ventas exclusivas de merchandising</p>
-              <p class="price_feactures">Ofertas especiales de nuestros partners</p>
-            </div>
-            <a href="#" class="price_cta">Suscríbete</a>
-           </div>
-
-
-           <div class="price_elementos">
-            <p class="price_name">BARÇATV+ ANUAL</p>
-            <h3 class="price_price">19€,99€/año</h3>
-
-            <div class="price_items">
-              <p class="price_feactures">Acceso ilimitado a Barça TV+</p>
-              <p class="price_feactures">10 Documentales de Barça estudios</p>
-              <p class="price_feactures">Saludo personalizado</p>
-              <p class="price_feactures">Visita al CAMP NOU SPOTIFY</p>
-              <p class="price_feactures">Contenido-PLUS+</p>
-            </div>
-            <a href="#" class="price_cta">Suscríbete</a>
-           </div>
-
-          </div>
-      </section>
-
-      <section class="slider">
-        <div class="slider_container container">
-          <img src="./IMAGENES/flecha1.svg" class="slider_arrow" id="before">
-          <section class="slider_body slider_body--show" data-id="1">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA </h1> <br>
-              <h2 class="subtitulop">ROBERT LEWANDOWSKI, <br> <span 
-              class="slider_couerse">NUEVO JUGADOR CULE.</span></h2> <br>
-              <P class="slider_review">Robert Lewandowski es un futbolista polaco que juega como delantero en el F.C Barcelona de la Primera División de España. Es también internacional absoluto con la selección de Polonia desde 2008, de la cual es su capitán y máximo goleador histórico. <br> <br>
-              Nacimiento: 21 de agosto de 1988 (edad 34 años), Varsovia, Polonia <br>
-              Estatura: 1.85 m <br>
-              Salario: 23 millones EUR (2022) <br>
-              Cónyuge: Anna Lewandowska (m. 2013) <br>
-              Equipos actuales: Fútbol Club Barcelona (#9 / Delantero), Selección de fútbol de Polonia (#9 / Delantero) <br>
-              Fechas de ingreso: 2022 (Fútbol Club Barcelona)</P>
-            </div>
-            <figure class="slider_picture">
-              <img src="./IMAGENES/Robert.PNG" class="slider_img">
-            </figure>
-          </section>
-          
-          <section class="slider_body" data-id="2">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA <br> </h1> <br>
-              <h2 class="subtitulop">ANDREAS CHRISTENSEN, <br> <span 
-              class="slider_couerse">NUEVO JUGADOR CULE.</span></h2> <br>
-              <P class="slider_review">Andreas Bødtker Christensen es un futbolista danés. Juega como defensa y su equipo es el F.C Barcelona de la Primera División de España. <br> <br> 
-              Nacimiento: 10 de abril de 1996 (edad 26 años), Lillerød, Dinamarca <br>
-              Estatura: 1.87 m <br>
-              Pareja: Katrine Friis <br>
-              Padres: Sten Christensen <br>
-              Peso: 82 kg (180 lb) <br>
-              Equipos actuales: Fútbol Club Barcelona (#15 / Defensa), Selección de fútbol de Dinamarca (#6 / Defensa</P>
-            </div>
-            <figure class="slider_picture">
-              <img src="./IMAGENES/Christensen.PNG" class="slider_img">
-            </figure>
-          </section>
-
-          <section class="slider_body" data-id="3">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA <br> </h1> <br>
-              <h2 class="subtitulop">FRANCK KESSIÉ, <br> <span 
-              class="slider_couerse">NUEVO JUGADOR CULE.</span></h2> <br>
-              <P class="slider_review">Franck Yannick Kessié es un futbolista marfileño. Juega como centrocampista y su equipo el F.C Barcelona de la Primera División de España. <br> <br> 
-              Nacimiento: 19 de diciembre de 1996 (edad 25 años), Ouragahio <br>
-              Estatura: 1.83 m <br>
-              Peso: 88 kg <br>
-              Selección: Costa de Marfil <br>
-              Apodo(s): El Presidente <br>
-              Club: F. C. Barcelona <br>
-              Equipos actuales: Fútbol Club Barcelona (#19 / Centrocampista)</P>
-            </div>
-            <figure class="slider_picture">
-              <img src="./IMAGENES/Kessie.PNG" class="slider_img">
-            </figure>
-          </section>
-
-          <section class="slider_body" data-id="4">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA <br> </h1> <br>
-              <h2 class="subtitulop">JULES KOUNDÉ, <br> <span 
-              class="slider_barca">NUEVO JUGADOR CULE</span></h2> <br>
-              <P class="slider_review">Jules Olivier Koundé es un futbolista francés que juega de defensa para el Barcelona de la Primera División de España. <br> <br> 
-              Nacimiento: 12 de noviembre de 1998 (edad 23 años), París, Francia <br>
-              Estatura: 1.78 m <br>
-              Peso: 70 kg (154 lb) <br>
-              Deporte: Fútbol <br>
-              Debut: 2 de junio de 2021 <br>
-              Selección: Francia <br>
-              Equipos actuales: Fútbol Club Barcelona (#23 / Defensa), Selección de fútbol de Francia (#25 / Defensa)</P>
-            </div>
-           
-           <figure class="slider_picture">
-             <img src="./IMAGENES/Kounde.PNG" class="slider_img">
-            </figure>
-          </section>
-
-          <section class="slider_body" data-id="5">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA <br> </h1> <br>
-              <h2 class="subtitulop">HÈCTOR BELLERÍN, <br> <span 
-              class="slider_barca">NUEVO JUGADOR CULE</span></h2> <br>
-              <P class="slider_review">Héctor Bellerín Moruno es un futbolista español que juega como lateral derecho F.C Barcelona de la Primera División de España. Es internacional absoluto con la selección español 2016, con la que fue convocado para la Eurocopa 2016. <br> <br>
-              Nacimiento: 19 de marzo de 1995 (edad 27 años), Barcelona, Españabr <br>
-              Equipo actual: Fútbol Club Barcelona (Defensa) <br>
-              Madres: Maty Moruno <br>
-              Dorsal(es): 22 <br>
-              Altura: 1,78 m (5 ' 10 ″) <br>
-              Selección: España <br>
-              Peso: 74 kg (163 lb)</P>
-            </div>
-
-            <figure class="slider_picture">
-              <img src="./IMAGENES/Bellerin.PNG" class="slider_img">
-            </figure>
-          </section>
-
-          <section class="slider_body" data-id="6">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA <br> </h1> <br>
-              <h2 class="subtitulop">RAPHINHA, <br> <span 
-              class="slider_barca">NUEVO JUGADOR CULE</span></h2> <br>
-              <P class="slider_review">Raphael Dias Belloli, más conocido como Raphinha, es un futbolista bras juega como delantero en el F.C Barcelona de la Primera División de España. <br> <br>
-              Nacimiento: 14 de diciembre de 1996 (edad 25 años), Porto Alegre, Río Grande del Sur, Brasil <br>
-              Estatura: 1.76 m <br>
-              Equipos actuales: Fútbol Club Barcelona (#22 / Delantero), Selección de fútbol de Brasil (Delantero)</P>
-             </div>
-                   
-             <figure class="slider_picture">
-              <img src="./IMAGENES/Raphinha.PNG" class="slider_img">
-             </figure>
-           </section>
-
-           <section class="slider_body" data-id="7">
-            <div class="slider_texto">
-              <h1 class="titulo">FUCHAJES DEL F.C BARCELONA <br> </h1> <br>
-              <h2 class="subtitulop">MARCOS ALONSO, <br> <span 
-               class="slider_barca">NUEVO JUGADOR CULE</span></h2> <br>
-               <P class="slider_review">Marcos Alonso Mendoza es un futbolista español que juega com Actualmente es Jugador del F.C Barcelona de la liga Santander y ha jugado en la selección esp hijo y nieto de futbolistas españoles internacionales. <br> <br> Nacimiento: 28 de diciembre de 1990 (edad 31 años), Madrid, España <br>
-                Estatura: 1.89 m <br>
-                Padres: Marcos Alonso Peña <br>
-                Selección: España <br>
-                Peso: 85 kg (187 lb) <br>
-                Equipos actuales: Fútbol Club Barcelona (#17 / Defensa), Selección de fútbol de España (#17 / Defensa) </P>
-            </div>
-                   
-            <figure class="slider_picture">
-              <img src="./IMAGENES/alonso.PNG" class="slider_img">
-             </figure>
-          </section>
-
-          <img src="./IMAGENES/flecha2.svg" class="slider_arrow" id="next">
-        </div>
-      </section>
-
-          <img src="./IMAGENES/flecha2.svg" class="slider_arrow" id="next">
-        </div>
-      </section>
-
-    <section class="questions container">
-      <h2 class="subtitulob">PREGUNTAS FRECUENTES</h2>
-      <p class="questions_parrafo">Aquí encontraras las respuestas mas frecuentes sobre el F.C Barcelona (¡Visca Barça i visca Catalunya!)</p>
-      
-      <section class="questions_container">
-        <article class="questions_padding">
-          <div class="questions_answer">
-            <h3 class="questions_titulo">¿Qué se necesita para ser socio del FC Barcelona?
-            <span class="questions_arrow">
-              <img src="IMAGENES/arrow.svg" class="questions_img">
-            </span>
-            </h3>   
-
-            <p class="questions_show">Las altas de socio/a se pueden realizar presencialmente en la Oficina de Atención al Barcelonista con cita previa, La documentación a traer es un documento de identidad y un número de cuenta bancaria. El alta de socio a partir del día 1 de octubre tiene un precio de 195 €, y el alta es válida hasta el 31 de diciembre de 2022. El pago de la cuota de alta se deberá realizar en efectivo o con tarjeta de crédito La cuota anual 2022 es de 195 €.</p>
-          </div>
-        </article>
-
-        <article class="questions_padding">
-          <div class="questions_answer">
-            <h3 class="questions_titulo">¿Qué es Visca Barça y visca Cataluña?
-            <span class="questions_arrow">
-              <img src="IMAGENES/arrow.svg" class="questions_img">
-            </span>
-            </h3>   
-
-            <p class="questions_show">Historia de la frase "Visca Barça" <br> <br>
-            Así como el acérrimo rival tiene su lema y su origen es algo extraño, en el Barcelona la expresión Visca Barca o Visca el Barca no es más que una traducción al catalán de "viva el Barca".'Visca Barça' es una expresión catalana, vinculada al Barcelona y que significa en su traducción al castellano, Viva el Barça. ... Barça, es una abreviatura del nombre oficial del club, derivado de su pronunciación en catalán.</p>
-          </div>
-        </article>
-
-        <article class="questions_padding">
-          <div class="questions_answer">
-            <h3 class="questions_titulo">¿Cuál es el lema del Barcelona?
-            <span class="questions_arrow">
-              <img src="IMAGENES/arrow.svg" class="questions_img">
-            </span>
-            </h3>   
-
-            <p class="questions_show">Més que un club <br> <br>
-            «Més que un club» (en castellano «Más que un club») es el lema principal y más representativo del Fútbol Club Barcelona a lo largo de su historia, que expresa la pretensión de trascender de su condición de club de fútbol como la institución deportiva más representativa de Cataluña y uno de sus mejores embajadores. "Bajo la divisa 'més que un club' se quiere expresar el compromiso de que el FC Barcelona ha mantenido y mantiene con la sociedad más allá de su estricta actividad deportiva.</p>
-          </div>
-        </article>
-      
-        <section class="questions_offter">
-          <h2 class="subtitulo">¿Por qué amas tanto al Barcelona?</h2>
-          <p class="questions_copia">Como bien lo dice la frase célebre MÉS QUE UN CLUB y es que el Barcelona me ha dado tantas alegrías que es indescriptible el amor y cariño que siento por este club para algunos será solo un club de futbol para mí es mi felicidad no hay nada que disfrute más que viendo al Barça amo este escudo y sus colores y siempre los llevaré conmigo a donde vaya porque son parte de mí hoy y por siempre Visca Barça i visca Catalunya forza</p>
-          <a href="#" class="cta">FORZA BARÇA</a>
-        </section>
-        
-      </section>
-    </section>  
+    <!-- 7. Texto personal: es el mismo de la primera versión -->
+    <section class="porque" aria-labelledby="titulo-porque">
+      <h2 id="titulo-porque">¿Por qué amo tanto al Barça?</h2>
+      <p>El Barcelona me ha dado tantas alegrías que es indescriptible el amor y el cariño que siento por este club. Para algunos será solo un club de fútbol; para mí es mi felicidad. No hay nada que disfrute más que ver al Barça. Amo sus colores y siempre los llevaré conmigo a donde vaya, porque son parte de mí, hoy y por siempre.</p>
+      <p class="porque__firma">Juan David, culé desde Cali</p>
+    </section>
   </main>
 
-  <footer class="footer">
-    <section class="footer_container container">
-      <nav class="nav nav--footer">
-        <h2 class="footer_titulo">¡F.C BARCELONA!</h2>
-
-        <Ul class="nav__link nav__link--footer">
-          <li class="items">
-            <a href="#" class="nav__links">Partidos</a>
-          </li>
-          <li class="items">
-            <a href="#" class="nav__links">Equipaciones</a>
-          </li>
-          <li class="items">
-            <a href="#" class="nav__links">Jugadores</a>
-          </li>
-          <li class="items">
-            <a href="#" class="nav__links">Noticias</a>
-          </li>
-        </Ul>
-      </nav>
-
-        <form class="footer_form" action="https://formspree.io/f/maykopjp" method="POST">
-          <h2 class="footer_newletter">¡CONVIERTE EN CULER YA!</h2>
-          <div class="footer_inputs">
-            <input type="email" placeholder="Email:" name="Correo-electronico" class="footer_input" name="email">
-            <input type="submit" value="Registrate" name="Registro" class="footer_submit" type="submit">
-           
-          </div>
-        </form>
-    </section>
-
-    <section class="footer_copy container">
-      <div class="footer_social">
-        <a href="#" class="footer_icons"><img src="./IMAGENES/facebook.svg" class="footer_img"></a>
-        <a href="#" class="footer_icons"><img src="./IMAGENES/twtitter.svg" class="footer_img"></a>
-        <a href="#" class="footer_icons"><img src="./IMAGENES/instagram.svg" class="footer_img"></a> 
-        
-      </div> <br>
-
-      <h3 class="footer_copyright">Derechos de autor &copy; David Reyes</h3>
-    </section>
+  <footer class="pie">
+    <p>Página de práctica de <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>. No es oficial ni tiene relación con el FC Barcelona.</p>
+    <p>Datos al <span id="fecha-datos"></span>, tomados de <a href="https://www.fcbarcelona.es/es/futbol/primer-equipo/resultats">fcbarcelona.es</a>, <a href="https://www.barcelona.com/fc-barcelona/new-camp-nou">barcelona.com</a> y <a href="https://rfef.es/es/noticias/estambul-sede-de-la-supercopa-de-espana-2027">rfef.es</a>.</p>
+    <p><a href="https://github.com/juan-roserodev/fc-barcelona-landing-page">Ver el código</a></p>
   </footer>
 
-    <script src="./JS/sliders.js"></script>
-    <script src="./JS/questions.js"></script>
-    <script src="./JS/menu.js"></script>
+  <noscript><p class="sin-js">Esta página dibuja los partidos con JavaScript. Actívalo para verla completa.</p></noscript>
 </body>
 </html>
