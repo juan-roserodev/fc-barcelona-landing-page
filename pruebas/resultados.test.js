@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 
 const { TEMPORADA } = require("../JS/temporada-datos.js");
 const { iniciales, direccionEscudo } = require("../JS/equipos.js");
-const { anotar, fechaColombia, leerEvento, programar, seEstaJugando, sinResultado, termino } = require("../JS/resultados.js");
+const { anotar, armarTabla, fechaColombia, leerEvento, programar, seEstaJugando, sinResultado, termino } = require("../JS/resultados.js");
 
 /* Una respuesta como la que da la API, para el primer partido que viene en estos datos. */
 const evento = (cambios = {}) => ({
@@ -69,6 +69,12 @@ test("un rival que no está en la lista trae su nombre y su escudo", () => {
   assert.equal(partido.ronda, "octavos");
   assert.equal(partido.rival, "Real Unión");
   assert.equal(direccionEscudo(partido.rival, partido.escudo), "https://ejemplo.com/u.png/small");
+});
+
+test("la tabla se arma con los partidos terminados y desempata por diferencia de gol", () => {
+  const partido = (local, a, b, visita, estado = "FT") => ({ idHomeTeam: local, strHomeTeam: local, intHomeScore: a, intAwayScore: b, idAwayTeam: visita, strAwayTeam: visita, strStatus: estado });
+  const tabla = armarTabla([partido("A", "1", "0", "B"), partido("C", "4", "0", "D"), partido("B", "2", "2", "D"), partido("A", "0", "3", "C", "2H")]);
+  assert.deepEqual(tabla.map((e) => [e.nombre, e.jugados, e.puntos]), [["C", 1, 3], ["A", 1, 3], ["B", 2, 1], ["D", 2, 1]]);
 });
 
 test("solo se pregunta por los partidos que ya empezaron", () => {

@@ -13,31 +13,33 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { TEMPORADA } = require("../JS/temporada-datos.js");
 const { EQUIPOS, TORNEOS, BARCA } = require("../JS/equipos.js");
-const { API, anotar, conBarcaAlDia, fechaColombia, leerEvento, porId, programar, sinResultado, termino } = require("../JS/resultados.js");
+const { API, anotar, armarTabla, conBarcaAlDia, fechaColombia, leerEvento, porId, programar, sinResultado, termino } = require("../JS/resultados.js");
 
 const ARCHIVO = new URL("../JS/temporada-datos.js", import.meta.url);
 const ANO = "2026-2027";
+const DIA = 24 * 60 * 60 * 1000;
 const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
 /* La clave gratis aguanta unas diez consultas por minuto: por eso se espera entre una y otra. */
 const PAUSA = 7000;
 const PAUSA_LARGA = 70000;
-let sinRespuesta = false;
+let fallos = 0; // consultas seguidas sin respuesta
 
 async function pedir(ruta) {
   for (const pausa of [PAUSA, PAUSA_LARGA]) {
-    if (sinRespuesta) return {};
+    if (fallos === 2) return {}; // la API está caída: se guarda lo que haya y en tres horas se intenta otra vez
     await esperar(pausa);
     try {
       const respuesta = await fetch(`${API}/${ruta}`, { signal: AbortSignal.timeout(20000) });
-      if (respuesta.ok) return await respuesta.json();
-      console.log(`${ruta}: respondió ${respuesta.status}`);
+      if (!respuesta.ok) throw new Error(`respondió ${respuesta.status}`);
+      const datos = await respuesta.json();
+      fallos = 0;
+      return datos;
     } catch (error) {
       console.log(`${ruta}: ${error.message}`);
     }
   }
-  // Si falla dos veces seguidas no se insiste: se guarda lo que haya y en tres horas se intenta otra vez.
-  sinRespuesta = true;
+  fallos++;
   return {};
 }
 
@@ -80,16 +82,36 @@ async function resultados(temporada) {
 
 /* 2. Los cinco primeros de cada tabla. */
 async function tablas(temporada) {
-  for (const nombre of Object.keys(temporada.tablas)) {
-    const { table } = await pedir(`lookuptable.php?l=${TORNEOS[nombre].id}&s=${ANO}`);
-    if (!table?.some((fila) => Number(fila.idTeam) === EQUIPOS[BARCA].id)) continue;
-    const filas = table.slice(0, 5).map((fila) => {
-      const equipo = porId(EQUIPOS, fila.idTeam);
-      const datos = { equipo: equipo || fila.strTeam, jugados: Number(fila.intPlayed), puntos: Number(fila.intPoints) };
-      return equipo ? datos : { ...datos, escudo: fila.strBadge.replace(/\/tiny$/, "") };
-    });
+  const guardar = (nombre, filas) => {
+    if (!filas.some((fila) => fila.equipo === BARCA)) return; // respuesta incompleta, o el Barça salió de los cinco
     temporada.tablas[nombre] = conBarcaAlDia(filas, temporada.partidos, nombre);
+  };
+
+  const { table } = await pedir(`lookuptable.php?l=${TORNEOS.LaLiga.id}&s=${ANO}`);
+  guardar("LaLiga", (table || []).slice(0, 5).map((fila) => ({
+    ...nombrar(fila.idTeam, fila.strTeam, fila.strBadge?.replace(/\/tiny$/, "")),
+    jugados: Number(fila.intPlayed),
+    puntos: Number(fila.intPoints),
+  })));
+
+  // La API gratis no da la tabla de la Champions: se arma con los resultados, solo en la semana en que se juega.
+  const cerca = [...temporada.partidos, ...temporada.proximos].some(
+    (p) => p.torneo === "Champions" && p.ronda === "fase de liga" && Math.abs(Date.now() - Date.parse(p.inicio || p.fecha)) < 4 * DIA
+  );
+  if (!cerca) return;
+  const eventos = [];
+  for (let jornada = 1; jornada <= 8; jornada++) {
+    const { events } = await pedir(`eventsround.php?id=${TORNEOS.Champions.id}&r=${jornada}&s=${ANO}`);
+    if (!events) return; // sin todas las jornadas, la tabla saldría mal
+    eventos.push(...events.filter((evento) => evento.dateEvent >= "2026-09-01")); // antes de septiembre son las previas
   }
+  guardar("Champions", armarTabla(eventos).slice(0, 5).map(({ id, nombre, escudo, jugados, puntos }) => ({ ...nombrar(id, nombre, escudo), jugados, puntos })));
+}
+
+/* El nombre en español si el equipo está en equipos.js; si no, el de la API y su escudo. */
+function nombrar(id, nombre, escudo) {
+  const equipo = porId(EQUIPOS, id);
+  return equipo ? { equipo } : { equipo: nombre, escudo };
 }
 
 /* 3. Las fechas y horas de lo que viene, que cambian cuando LaLiga las confirma. */

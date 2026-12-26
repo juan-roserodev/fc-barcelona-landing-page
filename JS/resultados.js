@@ -104,6 +104,30 @@ function conBarcaAlDia(filas, partidos, torneo) {
     .sort((a, b) => b.puntos - a.puntos);
 }
 
+/*
+  Arma una tabla con los partidos terminados.
+  Los empates se deciden como en la Champions: diferencia de gol, goles a favor y goles de visita.
+*/
+function armarTabla(eventos) {
+  const equipos = {};
+  const sumar = (id, nombre, escudo, favor, contra, deVisita) => {
+    const e = (equipos[id] ||= { id, nombre, escudo, jugados: 0, puntos: 0, diferencia: 0, goles: 0, golesDeVisita: 0 });
+    e.jugados++;
+    e.puntos += favor > contra ? 3 : favor === contra ? 1 : 0;
+    e.diferencia += favor - contra;
+    e.goles += favor;
+    if (deVisita) e.golesDeVisita += favor;
+  };
+  for (const e of eventos.filter((evento) => TERMINADO.includes(evento.strStatus))) {
+    const [local, visita] = [Number(e.intHomeScore), Number(e.intAwayScore)];
+    sumar(e.idHomeTeam, e.strHomeTeam, e.strHomeTeamBadge, local, visita, false);
+    sumar(e.idAwayTeam, e.strAwayTeam, e.strAwayTeamBadge, visita, local, true);
+  }
+  return Object.values(equipos).sort(
+    (a, b) => b.puntos - a.puntos || b.diferencia - a.diferencia || b.goles - a.goles || b.golesDeVisita - a.golesDeVisita
+  );
+}
+
 /* Un partido, con prórroga y penales, no pasa de tres horas. */
 function seEstaJugando(partido, ahora = Date.now()) {
   const transcurrido = ahora - Date.parse(partido.inicio);
@@ -116,5 +140,5 @@ function sinResultado(temporada, ahora = Date.now()) {
 }
 
 if (NODE) {
-  module.exports = { API, anotar, conBarcaAlDia, fechaColombia, leerEvento, porId, programar, seEstaJugando, sinResultado, termino };
+  module.exports = { API, anotar, armarTabla, conBarcaAlDia, fechaColombia, leerEvento, porId, programar, seEstaJugando, sinResultado, termino };
 }
