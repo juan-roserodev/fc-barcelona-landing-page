@@ -39,6 +39,7 @@ const TEMPORADA = {
     { "id": "2594596", "inicio": "2027-01-20T20:00:00Z", "torneo": "Champions", "ronda": "fase de liga", "rival": "Sporting de Portugal", "casa": false },
     { "id": "2506373", "inicio": "2027-01-24T16:00:00Z", "torneo": "LaLiga", "ronda": "jornada 21", "rival": "Deportivo Alavés", "casa": false, "porConfirmar": true },
     { "id": "2594618", "inicio": "2027-01-27T20:00:00Z", "torneo": "Champions", "ronda": "fase de liga", "rival": "Como 1907", "casa": true },
+    { "id": "2506379", "inicio": "2027-01-31T16:00:00Z", "torneo": "LaLiga", "ronda": "jornada 22", "rival": "Valencia CF", "casa": true, "porConfirmar": true },
     { "id": "2546487", "inicio": "2027-02-02T19:00:00Z", "torneo": "Supercopa de España", "ronda": "semifinal", "rival": "Atlético de Madrid", "casa": true, "sede": "Estambul" }
   ],
   "tablas": {
