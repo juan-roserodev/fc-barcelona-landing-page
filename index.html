@@ -3,25 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La temporada del Barça 2026-27, raya por raya</title>
-  <meta name="description" content="La temporada 2026-27 del FC Barcelona dibujada en rayas azulgranas: cada raya es un partido. Con plantilla, tabla, próximos partidos y un once para armar.">
-  <meta name="theme-color" content="#0b1440">
+  <title>La temporada del Barça 2026-27, gol por gol</title>
+  <meta name="description" content="La temporada 2026-27 del FC Barcelona gol por gol: resultados que se actualizan solos, próximos partidos, tablas, plantilla y un once para armar.">
+  <meta name="theme-color" content="#070d2e">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
-  <meta property="og:title" content="La temporada del Barça 2026-27, raya por raya">
-  <meta property="og:description" content="Cada raya es un partido: cuanto más alta, más goles. Proyecto de práctica hecho por un culé desde Cali.">
+  <meta property="og:title" content="La temporada del Barça 2026-27, gol por gol">
+  <meta property="og:description" content="La grada arma la temporada: cada columna es un partido y cada cartón, un gol. Se actualiza sola cuando termina un partido.">
   <meta property="og:url" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/">
   <meta property="og:image" content="https://juan-roserodev.github.io/fc-barcelona-landing-page/docs/compartir.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icono.svg" type="image/svg+xml">
-  <link rel="preload" href="FUENTES/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://r2.thesportsdb.com">
+  <link rel="preload" href="FUENTES/amarante.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="FUENTES/titillium-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="CSS/estilos.css">
+  <!-- Primero los datos, después lo que los dibuja y al final lo que los actualiza -->
+  <script src="JS/equipos.js" defer></script>
+  <script src="JS/temporada-datos.js" defer></script>
   <script src="JS/datos.js" defer></script>
+  <script src="JS/resultados.js" defer></script>
+  <script src="JS/grada.js" defer></script>
+  <script src="JS/bufanda.js" defer></script>
   <script src="JS/temporada.js" defer></script>
+  <script src="JS/tablas.js" defer></script>
   <script src="JS/plantilla.js" defer></script>
   <script src="JS/once.js" defer></script>
-  <script src="JS/tablas.js" defer></script>
   <script src="JS/estadio.js" defer></script>
+  <script src="JS/envivo.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -29,60 +38,102 @@
   <header class="barra">
     <a class="barra__nombre" href="#inicio">Barça 26-27</a>
     <nav class="barra__enlaces" aria-label="Secciones">
+      <a href="#viene">Lo que viene</a>
+      <a href="#tabla">Tabla</a>
       <a href="#plantilla">Plantilla</a>
       <a href="#once">Once</a>
-      <a href="#tabla">Tabla</a>
-      <a href="#estadio">Estadio</a>
     </nav>
   </header>
 
   <main id="contenido">
-    <!-- 1. La temporada: cada raya es un partido -->
-    <section class="temporada" id="inicio" aria-labelledby="titulo-temporada">
-      <div class="temporada__texto">
-        <h1 id="titulo-temporada">La temporada del Barça, raya por raya</h1>
-        <p>Cada raya es un partido y su altura son los goles que metió. Pasa el dedo o el mouse por encima.</p>
-        <ul class="claves">
-          <li class="claves__casa">Azul, en casa</li>
-          <li class="claves__visita">Grana, de visita</li>
-          <li class="claves__contra">Amarillo, goles recibidos</li>
-        </ul>
-      </div>
+    <!-- 1. La temporada: la grada en computador, la bufanda en celular -->
+    <section class="portada" id="inicio" aria-labelledby="titulo-temporada">
+      <div class="portada__grada" id="dibujo-grada"></div>
+
+      <h1 id="titulo-temporada">La temporada del Barça, gol por gol</h1>
 
       <div class="marcador" id="marcador">
-        <p class="marcador__torneo" id="marcador-torneo"></p>
-        <p class="marcador__goles">
-          <span class="marcador__numero" id="marcador-favor"></span>
-          <span class="marcador__numero marcador__numero--contra" id="marcador-contra"></span>
-        </p>
-        <p class="marcador__rival" id="marcador-rival"></p>
-        <p class="marcador__detalle" id="marcador-detalle"></p>
-        <div class="marcador__botones">
-          <button type="button" id="anterior">Anterior</button>
-          <button type="button" id="siguiente">Siguiente</button>
+        <p class="marcador__torneo"><span class="escudo" id="escudo-torneo" aria-hidden="true"></span><span id="marcador-torneo"></span></p>
+        <div class="marcador__partido">
+          <p class="marcador__equipo"><span class="escudo" id="escudo-local" aria-hidden="true"></span><span id="nombre-local"></span></p>
+          <p class="marcador__goles"><span id="goles-local"></span><span aria-hidden="true">-</span><span id="goles-visitante"></span></p>
+          <p class="marcador__equipo"><span class="escudo" id="escudo-visitante" aria-hidden="true"></span><span id="nombre-visitante"></span></p>
         </div>
+        <p class="marcador__detalle" id="marcador-detalle"></p>
+        <button class="marcador__flecha marcador__flecha--antes" type="button" id="anterior" aria-label="Partido anterior">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg>
+        </button>
+        <button class="marcador__flecha marcador__flecha--despues" type="button" id="siguiente" aria-label="Partido siguiente">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7"/></svg>
+        </button>
         <p class="oculto" id="aviso" aria-live="polite"></p>
       </div>
 
-      <ol class="rayas" id="rayas" aria-label="Partidos de la temporada en orden de fecha"></ol>
+      <div class="tira" id="tira">
+        <div class="tira__tela" id="tela">
+          <div id="dibujo-tela"></div>
+          <ol class="rayas" id="rayas" aria-label="Partidos de la temporada en orden de fecha"></ol>
+        </div>
+      </div>
+      <span class="escudo insignia" id="insignia" aria-hidden="true"></span>
     </section>
 
-    <!-- 2. El resumen se escribe solo con los datos -->
+    <!-- 2. Cómo se lee y el resumen, que se escribe solo con los datos -->
     <section class="resumen" aria-labelledby="titulo-resumen">
       <h2 class="oculto" id="titulo-resumen">Resumen de la temporada</h2>
-      <p id="resumen"></p>
+      <p class="resumen__texto" id="resumen"></p>
+      <ul class="claves">
+        <li class="claves__casa">Gol en casa</li>
+        <li class="claves__visita">Gol de visita</li>
+        <li class="claves__contra">Gol que nos hicieron</li>
+        <li class="claves__derrota">Partido perdido</li>
+      </ul>
     </section>
 
-    <!-- 3. Plantilla -->
-    <section class="plantilla" id="plantilla" aria-labelledby="titulo-plantilla">
-      <div class="plantilla__intro">
-        <h2 id="titulo-plantilla">Quién lleva cada número</h2>
-        <p>En amarillo, los fichajes del verano y los dos canteranos que estrenan dorsal.</p>
+    <!-- 3. El próximo partido -->
+    <section class="proximo" id="proximo" aria-labelledby="titulo-proximo">
+      <h2 class="oculto" id="titulo-proximo">Próximo partido</h2>
+      <p class="proximo__equipos">
+        <span class="proximo__equipo"><span class="escudo" id="proximo-local-escudo" aria-hidden="true"></span><strong id="proximo-local"></strong></span>
+        <span class="proximo__contra">contra</span>
+        <span class="proximo__equipo"><span class="escudo" id="proximo-visitante-escudo" aria-hidden="true"></span><strong id="proximo-visitante"></strong></span>
+      </p>
+      <div class="proximo__datos">
+        <span class="escudo escudo--tinta" id="proximo-torneo" aria-hidden="true"></span>
+        <p><strong id="proximo-fecha"></strong><span id="estado" role="status">Cuando termine, el resultado aparece aquí solo.</span></p>
       </div>
+      <p class="proximo__cuenta" id="proximo-cuenta"></p>
+    </section>
+
+    <!-- 4. Lo que viene: cada partido es una boleta -->
+    <section class="viene" id="viene" aria-labelledby="titulo-viene">
+      <h2 id="titulo-viene">Saca la boleta</h2>
+      <ol class="boletas" id="boletas"></ol>
+      <p class="nota">Horas de Colombia.</p>
+    </section>
+
+    <!-- 5. Tablas -->
+    <section class="tablas" id="tabla" aria-labelledby="titulo-tabla">
+      <h2 class="oculto" id="titulo-tabla">Tablas de posiciones</h2>
+      <table class="posiciones">
+        <caption><span class="escudo" aria-hidden="true"></span>LaLiga</caption>
+        <thead><tr><th scope="col"><span class="oculto">Puesto</span></th><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">Pts</th></tr></thead>
+        <tbody data-tabla="LaLiga"></tbody>
+      </table>
+      <table class="posiciones">
+        <caption><span class="escudo" aria-hidden="true"></span>Champions</caption>
+        <thead><tr><th scope="col"><span class="oculto">Puesto</span></th><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">Pts</th></tr></thead>
+        <tbody data-tabla="Champions"></tbody>
+      </table>
+    </section>
+
+    <!-- 6. Plantilla -->
+    <section class="vestuario" id="plantilla" aria-labelledby="titulo-plantilla">
+      <h2 id="titulo-plantilla">El vestuario</h2>
       <ol class="camisetas" id="camisetas"></ol>
     </section>
 
-    <!-- 4. Arma tu once -->
+    <!-- 7. Arma tu once -->
     <section class="once" id="once" aria-labelledby="titulo-once">
       <div class="once__panel">
         <h2 id="titulo-once">Arma tu once</h2>
@@ -96,32 +147,13 @@
         </div>
         <p class="once__aviso" id="once-aviso" role="status"></p>
       </div>
-      <div class="cancha" id="cancha" role="group" aria-label="Cancha con tus once jugadores"></div>
-    </section>
-
-    <!-- 5. Tablas y calendario -->
-    <section class="competencia" id="tabla" aria-labelledby="titulo-tabla">
-      <h2 id="titulo-tabla">La tabla y lo que viene</h2>
-      <div class="competencia__bloques">
-        <table class="posiciones">
-          <caption>LaLiga</caption>
-          <thead><tr><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">Pts</th></tr></thead>
-          <tbody id="tabla-laliga"></tbody>
-        </table>
-        <table class="posiciones">
-          <caption>Champions, fase de liga</caption>
-          <thead><tr><th scope="col">Equipo</th><th scope="col">PJ</th><th scope="col">Pts</th></tr></thead>
-          <tbody id="tabla-champions"></tbody>
-        </table>
-        <div class="proximos">
-          <h3>Lo que viene</h3>
-          <ol id="proximos"></ol>
-          <p class="nota">Hora de Colombia.</p>
-        </div>
+      <div class="cancha" id="cancha" role="group" aria-label="Cancha con tus once jugadores">
+        <div id="cancha-pasto"></div>
+        <div id="cancha-jugadores"></div>
       </div>
     </section>
 
-    <!-- 6. Estadio -->
+    <!-- 8. Estadio -->
     <section class="estadio" id="estadio" aria-labelledby="titulo-estadio">
       <div class="estadio__texto">
         <h2 id="titulo-estadio">Un Camp Nou a medio abrir</h2>
@@ -131,7 +163,7 @@
       <div id="dibujo-estadio"></div>
     </section>
 
-    <!-- 7. Texto personal: es el mismo de la primera versión -->
+    <!-- 9. Texto personal: es el mismo de la primera versión -->
     <section class="porque" aria-labelledby="titulo-porque">
       <h2 id="titulo-porque">¿Por qué amo tanto al Barça?</h2>
       <p>El Barcelona me ha dado tantas alegrías que es indescriptible el amor y el cariño que siento por este club. Para algunos será solo un club de fútbol; para mí es mi felicidad. No hay nada que disfrute más que ver al Barça. Amo sus colores y siempre los llevaré conmigo a donde vaya, porque son parte de mí, hoy y por siempre.</p>
@@ -141,10 +173,27 @@
 
   <footer class="pie">
     <p>Página de práctica de <a href="https://juan-roserodev.github.io/">Juan David Rosero</a>. No es oficial ni tiene relación con el FC Barcelona.</p>
-    <p>Datos al <span id="fecha-datos"></span>, tomados de <a href="https://www.fcbarcelona.es/es/futbol/primer-equipo/resultats">fcbarcelona.es</a>, <a href="https://www.barcelona.com/fc-barcelona/new-camp-nou">barcelona.com</a> y <a href="https://rfef.es/es/noticias/estambul-sede-de-la-supercopa-de-espana-2027">rfef.es</a>.</p>
+    <p>Resultados y escudos de <a href="https://www.thesportsdb.com/">TheSportsDB</a>. Cada escudo es de su club o torneo. Plantilla y estadio, de <a href="https://www.fcbarcelona.es/es/futbol/primer-equipo/jugadores">fcbarcelona.es</a>.</p>
     <p><a href="https://github.com/juan-roserodev/fc-barcelona-landing-page">Ver el código</a></p>
   </footer>
 
   <noscript><p class="sin-js">Esta página dibuja los partidos con JavaScript. Actívalo para verla completa.</p></noscript>
+
+  <!-- La forma de la camiseta: se dibuja una vez y se repite en el vestuario y en la cancha -->
+  <svg class="oculto" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="forma-camiseta"><path d="M66 10Q100 30 134 10L158 18Q166 21 170 29L196 74 164 94 152 76V190Q100 200 48 190V76L36 94 4 74 30 29Q34 21 42 18Z"/></clipPath>
+      <linearGradient id="luz-camiseta"><stop stop-color="#02061a" stop-opacity=".42"/><stop offset=".3" stop-color="#fff" stop-opacity=".1"/><stop offset=".55" stop-color="#02061a" stop-opacity=".04"/><stop offset=".74" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#02061a" stop-opacity=".46"/></linearGradient>
+      <symbol id="camiseta" viewBox="0 0 200 200">
+        <g clip-path="url(#forma-camiseta)">
+          <path class="camiseta__fondo" d="M0 0h200v200H0z"/>
+          <path class="camiseta__rayas" d="M12 0h17v200H12zM46 0h17v200H46zM80 0h17v200H80zM114 0h17v200h-17zM148 0h17v200h-17zM182 0h17v200h-17z"/>
+          <path fill="url(#luz-camiseta)" d="M0 0h200v200H0z"/>
+          <path fill="none" stroke="#02061a" stroke-opacity=".3" stroke-width="3" d="M48 76Q58 128 52 190M152 76Q142 128 148 190M36 22Q46 50 48 76M164 22Q154 50 152 76"/>
+        </g>
+        <path fill="none" stroke="#02061a" stroke-opacity=".55" stroke-width="7" d="M64 11Q100 33 136 11"/>
+      </symbol>
+    </defs>
+  </svg>
 </body>
 </html>

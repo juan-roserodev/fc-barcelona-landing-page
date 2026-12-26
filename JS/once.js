@@ -20,6 +20,7 @@ const INICIAL = {
 
 const CLAVE = "barca-once";
 const cancha = document.getElementById("cancha");
+const jugadoresEnCancha = document.getElementById("cancha-jugadores");
 const aviso = document.getElementById("once-aviso");
 let equipo = leerDelEnlace() || leerGuardado() || crear("4-2-3-1");
 
@@ -79,28 +80,72 @@ function opciones(linea, dorsalActual) {
   );
 }
 
+/*
+  La cancha en perspectiva.
+  u va de lado a lado (-1 a 1) y v, del arco propio (0) al contrario (1).
+  Lo lejano se ve más pequeño, pero poco: si se exagera, los jugadores de adelante se montan.
+*/
+const CANCHA = { ancho: 860, computador: 860, celular: 1300, fuga: 0.42 };
+const escala = (v) => 1 / (1 + CANCHA.fuga * v);
+
+function punto(u, v, alto) {
+  const avance = (1 - escala(v)) / (1 - escala(1)); // 0 en el arco propio, 1 en el contrario
+  return { x: CANCHA.ancho / 2 + u * 405 * escala(v), y: alto - 24 - avance * (alto - 64) };
+}
+
+function dibujarCancha(alto) {
+  const p = (u, v) => {
+    const { x, y } = punto(u, v, alto);
+    return `${x.toFixed(1)} ${y.toFixed(1)}`;
+  };
+  const cuadro = (u, desde, hasta) => `M${p(-u, desde)}L${p(u, desde)} ${p(u, hasta)} ${p(-u, hasta)}Z`;
+  const franjas = [0, 2, 4, 6, 8].map((i) => cuadro(1, i / 10, (i + 1) / 10)).join("");
+  const circulo = Array.from({ length: 41 }, (_, i) => {
+    const a = (i / 40) * Math.PI * 2;
+    return p(Math.cos(a) * 0.27, 0.5 + Math.sin(a) * 0.087);
+  }).join("L");
+
+  document.getElementById("cancha-pasto").innerHTML = `
+    <svg viewBox="0 0 ${CANCHA.ancho} ${alto}" aria-hidden="true" focusable="false">
+      <path class="cesped__canto" d="${cuadro(1.05, -0.02, 1.02)}" transform="translate(0 16)"/>
+      <path class="cesped" d="${cuadro(1.05, -0.02, 1.02)}"/>
+      <path class="cesped__franjas" d="${franjas}"/>
+      <path class="cesped__lineas" d="${cuadro(0.97, 0.01, 0.99)}M${p(-0.97, 0.5)}L${p(0.97, 0.5)}M${circulo}${cuadro(0.59, 0.01, 0.165)}${cuadro(0.59, 0.835, 0.99)}${cuadro(0.27, 0.01, 0.062)}${cuadro(0.27, 0.938, 0.99)}"/>
+    </svg>`;
+}
+
+/* Reparte una fila de jugadores a lo ancho. Los de las puntas van un poco más adelante. */
+function repartir(cuantos, fila, filas) {
+  const alturas = { 4: [0.045, 0.27, 0.56, 0.84], 5: [0.045, 0.24, 0.45, 0.665, 0.885] }[filas];
+  const anchos = { 1: [0], 2: [-0.36, 0.36], 3: [-0.7, 0, 0.7], 4: [-0.8, -0.28, 0.28, 0.8] }[cuantos];
+  return anchos.map((u) => ({ u, v: alturas[fila] + (cuantos > 2 && Math.abs(u) > 0.5 ? 0.035 : 0) }));
+}
+
 function pintar() {
-  cancha.innerHTML = "";
+  const angosta = cancha.clientWidth < 560;
+  const alto = angosta ? CANCHA.celular : CANCHA.computador;
+  const filas = FORMACIONES[equipo.formacion];
   let puesto = 0;
 
-  FORMACIONES[equipo.formacion].forEach((fila) => {
-    const linea = document.createElement("div");
-    linea.className = "cancha__fila";
-
-    fila.forEach((tipo) => {
+  dibujarCancha(alto);
+  jugadoresEnCancha.replaceChildren();
+  filas.forEach((fila, f) => {
+    const sitios = repartir(fila.length, f, filas.length);
+    fila.forEach((tipo, n) => {
       const indice = puesto++;
       const jugador = buscar(equipo.dorsales[indice]);
+      const { x, y } = punto(sitios[n].u, sitios[n].v, alto);
       const ficha = document.createElement("label");
-      ficha.className = `ficha ficha--${tipo}`;
+      ficha.className = "ficha";
+      ficha.style.setProperty("--x", `${(x / CANCHA.ancho) * 100}%`);
+      ficha.style.setProperty("--y", `${(y / alto) * 100}%`);
       ficha.innerHTML = `
-        <span class="ficha__dorsal" aria-hidden="true">${jugador.dorsal}</span>
+        ${dibujarCamiseta(jugador, false)}
         <span class="ficha__nombre" aria-hidden="true">${jugador.nombre}</span>
         <select aria-label="${LINEAS[tipo]}, puesto ${indice + 1}">${opciones(tipo, jugador.dorsal)}</select>`;
       ficha.querySelector("select").addEventListener("change", (e) => cambiar(indice, Number(e.target.value)));
-      linea.append(ficha);
+      jugadoresEnCancha.append(ficha);
     });
-
-    cancha.prepend(linea); // el portero queda abajo
   });
 }
 
@@ -112,17 +157,7 @@ function cambiar(indice, dorsal) {
   aviso.textContent = "";
   guardar();
   pintar();
-  cancha.querySelectorAll("select")[ordenEnPantalla(indice)]?.focus();
-}
-
-/* Las filas se pintan de adelante hacia atrás, así que el orden en pantalla no es el del arreglo. */
-function ordenEnPantalla(indice) {
-  const filas = FORMACIONES[equipo.formacion].map((fila) => fila.length);
-  let resto = indice;
-  let fila = 0;
-  while (resto >= filas[fila]) resto -= filas[fila++];
-  const delante = filas.slice(fila + 1).reduce((a, b) => a + b, 0);
-  return delante + resto;
+  jugadoresEnCancha.querySelectorAll("select")[indice].focus();
 }
 
 Object.keys(FORMACIONES).forEach((nombre) => {
@@ -158,6 +193,14 @@ document.getElementById("compartir").addEventListener("click", async () => {
   } catch {
     aviso.textContent = `Copia este enlace: ${enlace.href}`;
   }
+});
+
+/* Al pasar de una pantalla angosta a una ancha cambia el alto de la cancha. */
+let eraAngosta = cancha.clientWidth < 560;
+window.addEventListener("resize", () => {
+  const angosta = cancha.clientWidth < 560;
+  if (angosta !== eraAngosta) pintar();
+  eraAngosta = angosta;
 });
 
 pintar();

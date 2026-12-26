@@ -1,61 +1,56 @@
 /*
-  Revisa los datos de la temporada antes de publicar.
-  Si al actualizar JS/datos.js se cuela un dorsal repetido o una fecha en desorden, esto avisa.
-  Se corre con: node --test
+  Revisa los datos antes de publicar. Si se cuela un dorsal repetido, una fecha en desorden
+  o una tabla que no cuadra, esto avisa. Se corre con: node --test
 */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-const leer = (archivo) => readFileSync(join(__dirname, "..", "JS", archivo), "utf8");
-const { PARTIDOS, PROXIMOS, PLANTILLA, TABLAS, ESTADIO } = new Function(
-  `${leer("datos.js")}; return { PARTIDOS, PROXIMOS, PLANTILLA, TABLAS, ESTADIO };`
-)();
+const { TEMPORADA } = require("../JS/temporada-datos.js");
+const { PLANTILLA, ESTADIO } = require("../JS/datos.js");
+const { EQUIPOS, TORNEOS, BARCA } = require("../JS/equipos.js");
+const { conBarcaAlDia } = require("../JS/resultados.js");
 
 test("los partidos jugados están en orden y tienen marcador", () => {
-  const fechas = PARTIDOS.map((p) => p.fecha);
+  const fechas = TEMPORADA.partidos.map((p) => p.fecha);
   assert.deepEqual(fechas, [...fechas].sort());
-  for (const p of PARTIDOS) {
+  for (const p of TEMPORADA.partidos) {
     assert.ok(Number.isInteger(p.favor) && Number.isInteger(p.contra), `${p.rival} no tiene marcador`);
   }
 });
 
-test("los próximos partidos van después del último jugado", () => {
-  const ultimo = PARTIDOS.at(-1).fecha;
-  assert.ok(PROXIMOS.every((p) => p.fecha > ultimo));
+test("los próximos partidos están en orden, tienen su número y no se repiten", () => {
+  const inicios = TEMPORADA.proximos.map((p) => p.inicio);
+  assert.deepEqual(inicios, [...inicios].sort());
+  const numeros = TEMPORADA.proximos.map((p) => p.id);
+  assert.ok(numeros.every(Boolean), "sin su número no se puede consultar el resultado");
+  assert.equal(new Set(numeros).size, numeros.length);
 });
 
-test("ningún dorsal está repetido", () => {
+test("todos los torneos existen y cada rival tiene nombre y escudo", () => {
+  for (const p of [...TEMPORADA.partidos, ...TEMPORADA.proximos]) {
+    assert.ok(TORNEOS[p.torneo], `falta el torneo ${p.torneo}`);
+    assert.ok(EQUIPOS[p.rival] || p.escudo, `falta el escudo de ${p.rival}`);
+  }
+});
+
+test("ningún equipo ni dorsal está repetido", () => {
+  const numeros = Object.values(EQUIPOS).map((e) => e.id);
+  assert.equal(new Set(numeros).size, numeros.length);
   const dorsales = PLANTILLA.map((j) => j.dorsal);
   assert.equal(new Set(dorsales).size, dorsales.length);
 });
 
-test("los puntos de LaLiga cuadran con los partidos dibujados", () => {
-  const liga = PARTIDOS.filter((p) => p.torneo === "LaLiga");
-  const puntos = liga.reduce((t, p) => t + (p.favor > p.contra ? 3 : p.favor === p.contra ? 1 : 0), 0);
-  const barca = TABLAS.laliga.find((e) => e.equipo === "Barcelona");
-  assert.equal(barca.jugados, liga.length);
-  assert.equal(barca.puntos, puntos);
-});
-
-test("los puntos de la Champions también cuadran", () => {
-  const champions = PARTIDOS.filter((p) => p.torneo === "Champions");
-  const puntos = champions.reduce((t, p) => t + (p.favor > p.contra ? 3 : p.favor === p.contra ? 1 : 0), 0);
-  const barca = TABLAS.champions.find((e) => e.equipo === "Barcelona");
-  assert.equal(barca.jugados, champions.length);
-  assert.equal(barca.puntos, puntos);
-});
-
-test("las tablas están ordenadas por puntos", () => {
-  for (const tabla of Object.values(TABLAS)) {
-    const puntos = tabla.map((e) => e.puntos);
-    assert.deepEqual(puntos, [...puntos].sort((a, b) => b - a));
+test("en cada tabla, la fila del Barça cuadra con sus partidos y el orden es por puntos", () => {
+  for (const [nombre, filas] of Object.entries(TEMPORADA.tablas)) {
+    assert.ok(filas.some((f) => f.equipo === BARCA), `${nombre}: falta el Barça`);
+    assert.deepEqual(filas, conBarcaAlDia(filas, TEMPORADA.partidos, nombre), nombre);
   }
 });
 
 test("cada formación tiene once puestos y un once inicial válido", () => {
-  const codigo = leer("once.js");
+  const codigo = readFileSync(join(__dirname, "../JS/once.js"), "utf8");
   const trozo = codigo.slice(codigo.indexOf("const FORMACIONES"), codigo.indexOf("const CLAVE"));
   const { FORMACIONES, INICIAL } = new Function(`${trozo}; return { FORMACIONES, INICIAL };`)();
   for (const [nombre, filas] of Object.entries(FORMACIONES)) {
