@@ -9,6 +9,8 @@ La temporada 2026-27 del FC Barcelona dibujada con sus propios goles. En computa
 
 ![Inicio de la página: el estadio de noche, el marcador y una columna de cartones por cada partido](docs/captura.png)
 
+<img src="docs/celular.png" alt="La misma portada en celular: la bufanda en el partido contra el PSG, tejido en gris porque se perdió" width="300">
+
 Fue mi primer proyecto web, hecho por mi cuenta para practicar maquetación. En diciembre de 2026 lo rehíce desde cero: la versión vieja pesaba más de 10 MB en imágenes y se había quedado en la temporada 2022-23.
 
 ## Qué tiene
