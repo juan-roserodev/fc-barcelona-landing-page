@@ -1,0 +1,40 @@
+name: Actualizar resultados
+
+on:
+  schedule:
+    - cron: "23 */3 * * *" # cada tres horas
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: actualizar
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Preguntar por resultados, calendario y tablas
+        id: datos
+        run: node scripts/actualizar.mjs
+      - name: Revisar los datos antes de guardarlos
+        if: steps.datos.outputs.mensaje
+        run: node --test
+      - name: Guardar y publicar
+        if: steps.datos.outputs.mensaje
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MENSAJE: ${{ steps.datos.outputs.mensaje }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "$MENSAJE"
+          git push
+          # Un push hecho por una tarea no vuelve a publicar la página: hay que pedirlo.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
