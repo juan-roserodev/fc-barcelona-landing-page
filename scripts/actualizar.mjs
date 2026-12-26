@@ -96,7 +96,9 @@ async function tablas(temporada) {
 async function calendario(temporada) {
   const revisar = async (ruta) => {
     const { events } = await pedir(ruta);
-    for (const evento of (events || []).filter(juegaElBarca)) {
+    const suyos = (events || []).filter(juegaElBarca);
+    console.log(`${ruta}: ${events?.length || 0} partidos, ${suyos.length} del Barça`);
+    for (const evento of suyos) {
       const partido = leerEvento(evento);
       if (!termino(partido) && Date.parse(partido.inicio) > Date.now()) programar(temporada, partido);
     }
