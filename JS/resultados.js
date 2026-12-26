@@ -38,7 +38,8 @@ function leerEvento(evento) {
   const barca = casa ? local : visita;
   const rival = casa ? visita : local;
   const torneo = porId(LISTAS.TORNEOS, evento.idLeague) || evento.strLeague;
-  const inicio = `${evento.strTimestamp.replace(/(Z|\+00:00)$/, "")}Z`; // la API da la hora UTC sin decirlo
+  // La API da la hora UTC sin decirlo. Si todavía no hay hora, solo trae el día.
+  const inicio = `${(evento.strTimestamp || `${evento.dateEvent}T16:00:00`).replace(/(Z|\+00:00)$/, "")}Z`;
 
   const partido = {
     id: evento.idEvent,
@@ -51,7 +52,7 @@ function leerEvento(evento) {
   // Un rival que no está en equipos.js trae su propio escudo.
   if (!LISTAS.EQUIPOS[partido.rival] && rival.escudo) partido.escudo = rival.escudo;
   // Las 16:00 UTC son el relleno que pone la API mientras LaLiga no confirma la hora.
-  if (torneo === "LaLiga" && inicio.endsWith("T16:00:00Z")) partido.porConfirmar = true;
+  if (!evento.strTimestamp || (torneo === "LaLiga" && inicio.endsWith("T16:00:00Z"))) partido.porConfirmar = true;
 
   const hayGoles = barca.goles != null && barca.goles !== "" && rival.goles != null && rival.goles !== "";
   if (TERMINADO.includes(evento.strStatus) && hayGoles) {

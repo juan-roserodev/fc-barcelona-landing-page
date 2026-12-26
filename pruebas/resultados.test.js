@@ -92,6 +92,10 @@ test("LaLiga sin hora confirmada se marca como por confirmar", () => {
   const sinHora = { strStatus: "NS", intHomeScore: null, intAwayScore: null, strTimestamp: "2027-01-17T16:00:00" };
   assert.equal(leerEvento(evento(sinHora)).porConfirmar, true);
   assert.equal(leerEvento(evento()).porConfirmar, undefined);
+
+  const soloElDia = leerEvento(evento({ ...sinHora, strTimestamp: null, dateEvent: "2027-02-14" }));
+  assert.equal(fechaColombia(soloElDia.inicio), "2027-02-14");
+  assert.equal(soloElDia.porConfirmar, true);
 });
 
 test("las iniciales sirven de escudo cuando la imagen no carga", () => {

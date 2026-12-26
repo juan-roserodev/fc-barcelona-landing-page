@@ -19,11 +19,13 @@ const ARCHIVO = new URL("../JS/temporada-datos.js", import.meta.url);
 const ANO = "2026-2027";
 const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
-/* La clave gratis deja hacer 30 consultas por minuto: entre una y otra se espera un poco. */
+/* La clave gratis aguanta unas diez consultas por minuto: por eso se espera entre una y otra. */
+const PAUSA = 7000;
+const PAUSA_LARGA = 70000;
 let sinRespuesta = false;
 
 async function pedir(ruta) {
-  for (const pausa of [2500, 45000]) {
+  for (const pausa of [PAUSA, PAUSA_LARGA]) {
     if (sinRespuesta) return {};
     await esperar(pausa);
     try {
@@ -76,7 +78,21 @@ async function resultados(temporada) {
   return nuevos;
 }
 
-/* 2. Las fechas y horas de lo que viene, que cambian cuando LaLiga las confirma. */
+/* 2. Los cinco primeros de cada tabla. */
+async function tablas(temporada) {
+  for (const nombre of Object.keys(temporada.tablas)) {
+    const { table } = await pedir(`lookuptable.php?l=${TORNEOS[nombre].id}&s=${ANO}`);
+    if (!table?.some((fila) => Number(fila.idTeam) === EQUIPOS[BARCA].id)) continue;
+    const filas = table.slice(0, 5).map((fila) => {
+      const equipo = porId(EQUIPOS, fila.idTeam);
+      const datos = { equipo: equipo || fila.strTeam, jugados: Number(fila.intPlayed), puntos: Number(fila.intPoints) };
+      return equipo ? datos : { ...datos, escudo: fila.strBadge.replace(/\/tiny$/, "") };
+    });
+    temporada.tablas[nombre] = conBarcaAlDia(filas, temporada.partidos, nombre);
+  }
+}
+
+/* 3. Las fechas y horas de lo que viene, que cambian cuando LaLiga las confirma. */
 async function calendario(temporada) {
   const revisar = async (ruta) => {
     const { events } = await pedir(ruta);
@@ -100,25 +116,11 @@ async function calendario(temporada) {
   }
 }
 
-/* 3. Los cinco primeros de cada tabla. */
-async function tablas(temporada) {
-  for (const nombre of Object.keys(temporada.tablas)) {
-    const { table } = await pedir(`lookuptable.php?l=${TORNEOS[nombre].id}&s=${ANO}`);
-    if (!table?.some((fila) => Number(fila.idTeam) === EQUIPOS[BARCA].id)) continue;
-    const filas = table.slice(0, 5).map((fila) => {
-      const equipo = porId(EQUIPOS, fila.idTeam);
-      const datos = { equipo: equipo || fila.strTeam, jugados: Number(fila.intPlayed), puntos: Number(fila.intPoints) };
-      return equipo ? datos : { ...datos, escudo: fila.strBadge.replace(/\/tiny$/, "") };
-    });
-    temporada.tablas[nombre] = conBarcaAlDia(filas, temporada.partidos, nombre);
-  }
-}
-
 async function principal() {
   const temporada = structuredClone(TEMPORADA);
   const nuevos = await resultados(temporada);
-  await calendario(temporada);
   await tablas(temporada);
+  await calendario(temporada);
 
   if (escribir(temporada) === escribir(TEMPORADA)) return console.log("Todo sigue igual.");
   temporada.revisado = fechaColombia(Date.now());
