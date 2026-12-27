@@ -2,7 +2,8 @@ name: Actualizar resultados
 
 on:
   schedule:
-    - cron: "23 */3 * * *" # cada tres horas
+    # Cada hora: cuando GitHub tiene mucha carga atrasa o se salta ejecuciones, y así siempre queda una cerca.
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -1,7 +1,7 @@
 /*
   Pone al día JS/temporada-datos.js: resultados, calendario y tablas.
 
-  Lo corre GitHub cada tres horas (.github/workflows/actualizar.yml), así la página abre
+  Lo corre GitHub cada hora (.github/workflows/actualizar.yml), así la página abre
   siempre con datos frescos aunque la API esté caída. También se puede correr a mano:
 
       node scripts/actualizar.mjs
@@ -27,7 +27,7 @@ let fallos = 0; // consultas seguidas sin respuesta
 
 async function pedir(ruta) {
   for (const pausa of [PAUSA, PAUSA_LARGA]) {
-    if (fallos === 2) return {}; // la API está caída: se guarda lo que haya y en tres horas se intenta otra vez
+    if (fallos === 2) return {}; // la API está caída: se guarda lo que haya y en la próxima vuelta se intenta otra vez
     await esperar(pausa);
     try {
       const respuesta = await fetch(`${API}/${ruta}`, { signal: AbortSignal.timeout(20000) });
