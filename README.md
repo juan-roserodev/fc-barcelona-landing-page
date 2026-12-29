@@ -27,9 +27,9 @@ Fue mi primer proyecto web, hecho por mi cuenta para practicar maquetación. En 
 Los resultados salen de la API gratuita de [TheSportsDB](https://www.thesportsdb.com/) y llegan por dos caminos:
 
 1. **La página.** Al abrirla, si hay un partido que ya empezó y no tiene resultado, le pregunta a la API. Mientras se juega, repite la consulta cada dos minutos.
-2. **Una tarea programada.** GitHub Actions corre `scripts/actualizar.mjs`, que trae resultados, horarios y tablas. Está puesta cada hora porque GitHub, cuando tiene mucha carga, atrasa o se salta ejecuciones. Si algo cambió, revisa los datos con las pruebas, los guarda en `JS/temporada-datos.js` y vuelve a publicar.
+2. **Una tarea programada.** GitHub Actions corre `scripts/actualizar.mjs`, que trae resultados, horarios y tablas. Está puesta cada hora, pero GitHub no promete puntualidad: en la práctica corre dos o tres veces al día. Si algo cambió, revisa los datos con las pruebas, los guarda en `JS/temporada-datos.js` y vuelve a publicar.
 
-Así la página abre siempre con datos frescos, aunque la API esté caída.
+El primer camino es el que tiene el resultado a tiempo. El segundo deja todo guardado, para que la página abra aunque la API esté caída.
 
 ## Cómo está hecho
 

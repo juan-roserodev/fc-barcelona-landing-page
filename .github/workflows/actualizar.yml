@@ -2,7 +2,7 @@ name: Actualizar resultados
 
 on:
   schedule:
-    # Cada hora: cuando GitHub tiene mucha carga atrasa o se salta ejecuciones, y así siempre queda una cerca.
+    # Cada hora, pero GitHub se salta la mayoría: en la práctica corre dos o tres veces al día. La página no depende de esto (JS/envivo.js).
     - cron: "23 * * * *"
   workflow_dispatch:
 

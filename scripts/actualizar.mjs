@@ -1,7 +1,7 @@
 /*
   Pone al día JS/temporada-datos.js: resultados, calendario y tablas.
 
-  Lo corre GitHub cada hora (.github/workflows/actualizar.yml), así la página abre
+  Lo corre GitHub dos o tres veces al día (.github/workflows/actualizar.yml), así la página abre
   siempre con datos frescos aunque la API esté caída. También se puede correr a mano:
 
       node scripts/actualizar.mjs
