@@ -3,7 +3,7 @@
   Este archivo lo mantiene al día scripts/actualizar.mjs, pero también se puede editar a mano.
 */
 const TEMPORADA = {
-  "revisado": "2026-12-26",
+  "revisado": "2027-01-01",
   "partidos": [
     { "fecha": "2026-08-23", "torneo": "LaLiga", "ronda": "jornada 2", "rival": "Elche CF", "casa": false, "favor": 5, "contra": 0 },
     { "fecha": "2026-08-27", "torneo": "LaLiga", "ronda": "jornada 1", "rival": "Athletic Club", "casa": true, "favor": 2, "contra": 0 },
@@ -35,7 +35,7 @@ const TEMPORADA = {
     { "id": "2506343", "inicio": "2027-01-02T20:00:00Z", "torneo": "LaLiga", "ronda": "jornada 18", "rival": "RCD Espanyol", "casa": false },
     { "id": "2654322", "inicio": "2027-01-07T20:00:00Z", "torneo": "Copa del Rey", "ronda": "octavos", "rival": "Sporting de Gijón", "casa": false },
     { "id": "2506357", "inicio": "2027-01-10T20:00:00Z", "torneo": "LaLiga", "ronda": "jornada 19", "rival": "CA Osasuna", "casa": false },
-    { "id": "2506359", "inicio": "2027-01-17T16:00:00Z", "torneo": "LaLiga", "ronda": "jornada 20", "rival": "Elche CF", "casa": true, "porConfirmar": true },
+    { "id": "2506359", "inicio": "2027-01-17T15:15:00Z", "torneo": "LaLiga", "ronda": "jornada 20", "rival": "Elche CF", "casa": true },
     { "id": "2594596", "inicio": "2027-01-20T20:00:00Z", "torneo": "Champions", "ronda": "fase de liga", "rival": "Sporting de Portugal", "casa": false },
     { "id": "2506373", "inicio": "2027-01-24T16:00:00Z", "torneo": "LaLiga", "ronda": "jornada 21", "rival": "Deportivo Alavés", "casa": false, "porConfirmar": true },
     { "id": "2594618", "inicio": "2027-01-27T20:00:00Z", "torneo": "Champions", "ronda": "fase de liga", "rival": "Como 1907", "casa": true },
